@@ -65,6 +65,7 @@ Fitur Excel memakai pustaka SheetJS dari `cdnjs.cloudflare.com`, jadi perangkat 
 - **Nilai.** Kedua seminar masing-masing memakai rumus 45% pembimbing + 55% penguji.
 - **Berita acara per mahasiswa.** Diisi oleh Ketua/Sekretaris penguji atau koordinator, berisi judul yang diterima dan keputusan Lulus atau Ujian Ulang. Nilai baru bisa dikunci setelah berita acara diisi.
 - **Tanda tangan elektronik.** Tim penguji dan pembimbing menekan *Hadir & tanda tangani* (daftar hadir). Ketua, Sekretaris, P1, dan P2 menekan *Tanda tangani berita acara*. Jika isi berita acara diubah, tanda tangannya dibatalkan.
+- **Profil saya.** Dosen dapat memperbarui sendiri nama bergelar, NIP, email, dan jabatan fungsional dari menu akun. NIP koordinator otomatis dicetak di kolom tanda tangan rekap nilai dan laporan jadwal PDF.
 - **QR verifikasi.** Setiap tanda tangan dan dokumen punya kode QR yang mengarah ke `URL_WEB_APP?verif=KODE`, yaitu halaman verifikasi dari Apps Script.
 - **Skala huruf mutu** diatur koordinator per prodi dan periode di tab Penilaian (sheet *Skala Nilai*). Jika belum diatur, dipakai `CONFIG.SKALA_HURUF`. Skala terkunci bila ada nilai yang sudah diumumkan.
 - Sheet baru: *Berita Acara* dan *Tanda Tangan*.
@@ -74,7 +75,7 @@ Fitur Excel memakai pustaka SheetJS dari `cdnjs.cloudflare.com`, jadi perangkat 
 - **Daftar Mahasiswa** (tab Mahasiswa): satu baris = satu mahasiswa. Kolomnya NIM, Nama, Kelas, Angkatan, dan Ketua Kelas (Ya/Tidak).
 - **Kelompok Bimbingan** (tombol Bentuk Kelompok): satu baris = satu kelompok. Kolomnya NIM 1, Nama 1, NIM 2, Nama 2, Pembimbing 1, Pembimbing 2, dan Judul TA. Nama dicocokkan dengan NIM. Jika judul terisi, kelompok langsung Diverifikasi.
 - **Jadwal & Tim Penguji** memiliki kolom Seminar. File jadwal proposal ditolak bila saklar sedang di Hasil, dan sebaliknya.
-- Semua template juga bisa **ditempel** langsung dari Excel atau Google Sheets. Pratinjau menampilkan nama dosen hasil terjemahan inisial. NIP pada dokumen diambil dari sheet *Dosen* (kolom NIP/NIDN).
+- Semua template juga bisa **ditempel** langsung dari Excel atau Google Sheets. Pratinjau menampilkan nama dosen hasil terjemahan inisial. NIP pada dokumen diambil dari sheet *Dosen* (kolom NIP).
 
 ## Langkah 1 — Siapkan Apps Script (server & database)
 

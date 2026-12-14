@@ -859,6 +859,16 @@ html,body{max-width:100%;overflow-x:hidden}
   .nx .mini{display:none}.nx h2,.nx p{padding-right:0}.nx{padding:12px 14px 14px}.nx h2{font-size:23px}.nx .g{display:block}.nx .eyebrow{font-size:9px;letter-spacing:.18em}
   .sg-l small{display:none}.sg-l div{font-size:10px}
 }
+
+/* profil */
+.msep{height:1px;background:var(--line);margin:4px 6px}
+.prof-hd{display:flex;align-items:center;gap:14px}
+.prof-av{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#0b2a5b,#0d9488);color:#fff;font:600 18px var(--serif);box-shadow:0 0 0 3px #fde68a}
+.prof-hd h3{font-family:var(--serif)!important;font-size:24px!important;font-weight:600;letter-spacing:0;line-height:1.1}
+#prBody{display:grid;gap:12px;align-content:start}
+.prof-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prof-ro{display:flex;flex-direction:column;gap:3px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:#f8fafc}
+.prof-ro span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}.prof-ro b{font-size:14px;color:var(--ink,#0f172a)}
 </style>
 </head>
 <body>
@@ -1002,7 +1012,7 @@ html,body{max-width:100%;overflow-x:hidden}
         <form id="formLogin" onsubmit="event.preventDefault();masuk()" autocomplete="on">
           <div class="lbaru">
             <h2>Selamat <i>datang</i></h2>
-            <p>Mahasiswa masuk dengan <b>NIM</b>, dosen dengan <b>NIP/NIDN</b> atau <b>inisial</b>. PIN diberikan oleh koordinator program studi.</p>
+            <p>Mahasiswa masuk dengan <b>NIM</b>, dosen dengan <b>NIP</b> atau <b>inisial</b>. PIN diberikan oleh koordinator program studi.</p>
             <label class="lf"><span>NIM, NIP, atau inisial</span><input id="lUser" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
           </div>
           <label class="lf lfpin"><span>PIN</span><input id="lPin" type="password" autocomplete="current-password"><button type="button" class="llihat" onclick="lihatPin(this)">Lihat</button></label>
@@ -1054,6 +1064,9 @@ html,body{max-width:100%;overflow-x:hidden}
     <div class="uchip" id="uchip" onclick="$('#umenu').classList.toggle('open')"></div>
   </div>
   <div class="menu" id="umenu">
+    <button onclick="bukaProfil()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profil saya</button>
+    <button id="mnPanduan" onclick="bukaPanduanAkun()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/></svg>Panduan pengguna</button>
+    <div class="msep"></div>
     <button onclick="bukaGantiPin()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Ganti PIN</button>
     <button id="mnSheet" onclick="window.open(S.data.ssUrl,'_blank')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Buka Spreadsheet</button>
     <button onclick="keluar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Keluar</button>
@@ -1173,7 +1186,7 @@ html,body{max-width:100%;overflow-x:hidden}
     <div class="bd" style="display:grid;gap:14px">
       <label class="f"><span>Nama Dosen (dengan gelar) <em>*</em></span><input class="inp" id="dNama" placeholder="Mis. Dr. Nama Dosen, M.Si."></label>
       <div class="grid"><label class="f"><span>Inisial (3 huruf)</span><input class="inp" id="dIni" maxlength="3" style="font-family:var(--mono);text-transform:uppercase" placeholder="Otomatis"></label>
-      <label class="f"><span>NIP / NIDN</span><input class="inp" id="dNip" style="font-family:var(--mono)"></label></div>
+      <label class="f"><span>NIP</span><input class="inp" id="dNip" style="font-family:var(--mono)"></label></div>
       <label class="f"><span>Jabatan Fungsional (jenjang)</span><select class="inp" id="dJab"></select></label>
       <label class="f"><span>Homebase Prodi</span><select class="inp" id="dProdi"></select></label>
       <label class="f"><span>Email</span><input class="inp" id="dEmail" type="email"></label>
@@ -1198,6 +1211,15 @@ html,body{max-width:100%;overflow-x:hidden}
       <label class="f"><span>Status</span><select class="inp" id="aAktif"><option value="1">Aktif</option><option value="0">Nonaktif</option></select></label>
     </div>
     <div class="fo"><button class="btn ghost" onclick="tutup('mAkun')">Batal</button><button class="btn pri" id="btnSaveA" onclick="simpanAkun()"><span>Simpan</span></button></div>
+  </div>
+</div>
+
+<!-- ============ Modal Profil ============ -->
+<div class="ov" id="mProfil">
+  <div class="dlg sm">
+    <div class="hd prof-hd"><div class="prof-av" id="prAv"></div><div><h3 id="prNama"></h3><p id="prPeran"></p></div></div>
+    <div class="bd" id="prBody"></div>
+    <div class="fo" id="prFo"></div>
   </div>
 </div>
 
@@ -2076,7 +2098,7 @@ function renderDosen() {
         '<button class="ib" title="Ubah" onclick="bukaFormDosen(S.data.dosen[' + ix + '])">' + ICON.edit + '</button><button class="ib del" title="Hapus" onclick="hapusDosen(' + ix + ')">' + ICON.del + '</button></div></td></tr>';
   }).join('');
   const pinBar = '<div class="banner">' + ICON.key.replace('<svg', '<svg style="width:18px;height:18px;color:var(--teal)"') +
-    '<div>Dosen masuk dengan <b>NIP/NIDN</b> atau <b>inisial</b> + PIN untuk memantau bimbingan dan jadwal menguji. ' +
+    '<div>Dosen masuk dengan <b>NIP</b> atau <b>inisial</b> + PIN untuk memantau bimbingan dan jadwal menguji. ' +
     '<b>' + S.data.dosen.filter(d => d.punyaPin).length + '</b> dari ' + S.data.dosen.length + ' dosen sudah memiliki PIN.</div><div class="sp"></div>' +
     tombolXls('dosen', 'Unggah Excel dosen') + '<button class="btn" onclick="bukaBuatPin(\'dosen\')">' + ICON.key + 'Buat PIN login dosen</button></div>';
   $('#view').innerHTML = pinBar + '<div class="legend"><span><i style="background:var(--teal)"></i>Membimbing</span><span><i style="background:var(--violet)"></i>Menguji</span><span>· jumlah kelompok pada ' +
@@ -2605,6 +2627,38 @@ async function simpanAkun() {
   try { const r = await apiT('saveAkun', p); if (!r.ok) return toast(r.message, 'bad'); tutup('mAkun'); terapkan(r); toast(r.message); }
   catch (e) { toast(e.message || e, 'bad'); } finally { btn.disabled = false; }
 }
+/* ---------- profil & panduan di menu akun ---------- */
+function urlPanduan() { return ((S.data && S.data.halamanMasuk) || S.infoMasuk || {}).panduan || ''; }
+function bukaPanduanAkun() { $('#umenu').classList.remove('open'); const u = urlPanduan(); if (u) window.open(u, '_blank', 'noopener'); else toast('Tautan panduan belum dipasang admin.', 'bad'); }
+function bukaProfil() {
+  $('#umenu').classList.remove('open');
+  const u = S.data.user, dsn = !!u.dosen, mhs = !!u.nim;
+  F('prAv').textContent = u.inisial || inisialNama(u.nama);
+  F('prNama').textContent = u.nama;
+  F('prPeran').textContent = mhs ? (u.ketuaKelas ? 'Mahasiswa · Ketua kelas ' + (u.kelas || '') : 'Mahasiswa') : dsn ? (u.koordinatorProdi ? 'Dosen · Koordinator ' + u.koordinatorProdi : 'Dosen') : 'Admin jurusan';
+  const ro = (l, v, m) => '<div class="prof-ro"><span>' + l + '</span><b' + (m ? ' class="mono"' : '') + '>' + esc(v || '-') + '</b></div>';
+  let h = '';
+  if (dsn) {
+    const jab = S.data.jabatan || [];
+    h = '<div class="prof-grid">' + ro('Inisial', u.inisial, true) + ro('Prodi homebase', u.prodiDosen || u.prodi) + '</div>' +
+      '<label class="f"><span>Nama lengkap dengan gelar</span><input class="inp" id="prfNama" maxlength="120" value="' + esc(u.nama) + '"></label>' +
+      '<label class="f"><span>NIP</span><input class="inp" id="prfNip" inputmode="numeric" maxlength="20" style="font-family:var(--mono)" value="' + esc(u.nip) + '" placeholder="198001012005011001"></label>' +
+      '<label class="f"><span>Email</span><input class="inp" id="prfEmail" type="email" value="' + esc(u.email) + '" placeholder="nama@poliupg.ac.id"></label>' +
+      '<label class="f"><span>Jabatan fungsional</span><select class="inp" id="prfJab"><option value="">-</option>' + jab.map(j => '<option' + (j === u.jabatan ? ' selected' : '') + '>' + esc(j) + '</option>').join('') + '</select></label>' +
+      '<p class="hint" style="margin:0">NIP dipakai untuk masuk dan dicetak di daftar hadir, berita acara, serta dokumen yang Anda tanda tangani. Perubahan nama ikut memperbarui kelompok bimbingan dan tim penguji. Inisial dan prodi homebase diubah oleh koordinator atau admin.</p>';
+    F('prFo').innerHTML = '<button class="btn ghost" onclick="tutup(\'mProfil\')">Batal</button><button class="btn pri" onclick="simpanProfilUI()"><span>Simpan profil</span></button>';
+  } else {
+    h = mhs ? ro('NIM', u.nim, true) + ro('Program studi', u.prodi) + ro('Kelas', u.kelas) : ro('Username', u.username, true) + ro('Peran', 'Admin jurusan');
+    h += '<p class="hint" style="margin:8px 0 0">' + (mhs ? 'Jika nama, NIM, atau kelas keliru, hubungi koordinator program studi.' : 'Data akun admin diubah di tab Akun admin.') + '</p>';
+    F('prFo').innerHTML = '<button class="btn pri" onclick="tutup(\'mProfil\')">Tutup</button>';
+  }
+  F('prBody').innerHTML = h; buka('mProfil');
+}
+async function simpanProfilUI() {
+  const p = { nama: F('prfNama').value.trim(), nip: F('prfNip').value.trim(), email: F('prfEmail').value.trim(), jabatan: F('prfJab').value };
+  if (!p.nama) return toast('Nama wajib diisi.', 'bad');
+  if (await aksi('simpanProfil', p)) { tutup('mProfil'); const a = akunIngat(); if (a && S.data) simpanAkunIngat(Object.assign(a, { nama: S.data.user.nama })); }
+}
 function bukaGantiPin() { $('#umenu').classList.remove('open'); ['pLama', 'pBaru', 'pBaru2'].forEach(i => F(i).value = ''); buka('mPin'); setTimeout(() => F('pLama').focus(), 60); }
 async function simpanPin() {
   if (F('pBaru').value !== F('pBaru2').value) return toast('Ulangan PIN baru tidak sama.', 'bad');
@@ -2842,7 +2896,7 @@ function bukaBuatPin(tipe) {
   const L = mhs ? (S.data.mahasiswa || []).filter(m => !isAdmin() || S.prodiF === 'ALL' || m.prodi === S.prodiF) : S.data.dosen.filter(d => isAdmin() || d.prodi === S.data.user.prodi);
   const belum = L.filter(x => !x.punyaPin).length;
   $('#pgTitle').textContent = mhs ? 'Buat PIN Login Mahasiswa' : 'Buat PIN Login Dosen';
-  $('#pgSub').textContent = mhs ? 'Mahasiswa masuk dengan NIM + PIN.' : 'Dosen masuk dengan NIP/NIDN atau inisial + PIN' + (isAdmin() ? '.' : ' (dosen homebase prodi Anda).');
+  $('#pgSub').textContent = mhs ? 'Mahasiswa masuk dengan NIM + PIN.' : 'Dosen masuk dengan NIP atau inisial + PIN' + (isAdmin() ? '.' : ' (dosen homebase prodi Anda).');
   $('#pgBody').innerHTML = '<div class="alert info">' + ICON.info + '<div><b>' + belum + '</b> dari ' + L.length + ' ' + (mhs ? 'mahasiswa' : 'dosen') + ' belum memiliki PIN. PIN acak 6 angka hanya ditampilkan <b>satu kali</b>; salin atau cetak lalu bagikan. Pengguna dapat menggantinya sendiri setelah masuk.</div></div>';
   $('#pgFoot').innerHTML = '<button class="btn ghost" onclick="tutup(\'mPinGen\')">Batal</button>' +
     '<button class="btn" onclick="jalankanPin(\'' + tipe + '\', true)">Reset semua PIN</button>' +
@@ -3262,6 +3316,8 @@ function blokPeminat() {
 
 /* ============================ EXCEL (unduh template & unggah) ============================ */
 const K = (k, h, ket, contoh, tipe) => ({ k: k, h: h, ket: ket, contoh: contoh, tipe: tipe || 'teks' });
+/** Cocokkan judul kolom Excel dengan nama kolom, termasuk nama lama (alias) dari templat versi sebelumnya. */
+const cocokH = (c, x) => [c.h].concat(c.al || []).some(h => norm(x) === norm(h));
 function dsnDari(v) { const s = String(v || '').trim(); if (!s) return ''; const d = S.data.dosen.find(x => x.inisial === s.toUpperCase() || norm(x.nama) === norm(s)); return d ? d.nama : null; }
 function refDosen() { return { nama: 'Referensi Dosen', aoa: [['Inisial', 'Nama Dosen', 'Jabatan Fungsional', 'Homebase']].concat(S.data.dosen.slice().sort((a, b) => a.inisial.localeCompare(b.inisial)).map(d => [d.inisial, d.nama, d.jabatan || '', d.prodi || ''])) }; }
 function xPeriode() { const v = (F('xPer') || {}).value || S.periode; const [ta, semester] = (v && v !== 'ALL' ? v : keyP(S.data.periodeAktif)).split('|'); return { ta: ta, semester: semester }; }
@@ -3313,8 +3369,8 @@ const XLS = {
       return ''; },
     kirim: rows => { const P = xPeriode(); return apiT('importKelompok', { prodi: xProdi(), ta: P.ta, semester: P.semester, rows: rows }); } },
   dosen: { judul: 'Data Dosen', file: 'Template Dosen',
-    info: 'Dosen diperbarui bila nama atau NIP/NIDN sudah ada, ditambahkan bila belum. Inisial kosong dibuat otomatis.',
-    kolom: () => [K('nama', 'Nama Dosen', 'Wajib, lengkap dengan gelar', 'Dr. Nama Dosen, M.Si.'), K('nip', 'NIP/NIDN', 'Opsional; dipakai untuk login dosen', '198001012005011001'),
+    info: 'Dosen diperbarui bila nama atau NIP sudah ada, ditambahkan bila belum. Inisial kosong dibuat otomatis.',
+    kolom: () => [K('nama', 'Nama Dosen', 'Wajib, lengkap dengan gelar', 'Dr. Nama Dosen, M.Si.'), Object.assign(K('nip', 'NIP', 'Opsional; dipakai untuk login dosen', '198001012005011001'), { al: ['NIP/NIDN', 'NIP / NIDN', 'NIDN'] }),
       K('inisial', 'Inisial', '3 huruf kapital, unik. Kosongkan = otomatis', 'NDS'), K('jabatan', 'Jabatan Fungsional', 'Lihat lembar Referensi (menentukan Ketua di bagi otomatis)', 'Lektor'),
       K('prodi', 'Homebase Prodi', S.data.prodi.map(p => p.kode).join(' / ') + ' / Umum', S.data.prodi[0].kode), K('email', 'Email', 'Opsional', 'dosen@pnup.ac.id')],
     data: () => S.data.dosen.map(d => [d.nama, d.nip || '', d.inisial, d.jabatan || '', d.prodi || '', d.email || '']),
@@ -3468,9 +3524,9 @@ function bacaXls(file) {
       const sn = wb.SheetNames.find(n => /isian/i.test(n)) || wb.SheetNames[0];
       const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, raw: true, defval: '' });
       const kol = XLS[S.xls.key].kolom();
-      const hi = aoa.findIndex(r => kol.filter(c => r.some(x => norm(x) === norm(c.h))).length >= Math.min(2, kol.length));
+      const hi = aoa.findIndex(r => kol.filter(c => r.some(x => cocokH(c, x))).length >= Math.min(2, kol.length));
       if (hi < 0) throw new Error('Judul kolom tidak dikenali. Gunakan template dari tombol "Unduh template".');
-      const idx = kol.map(c => aoa[hi].findIndex(x => norm(x) === norm(c.h)));
+      const idx = kol.map(c => aoa[hi].findIndex(x => cocokH(c, x)));
       S.xls.rows = aoa.slice(hi + 1).filter(r => r.some(x => String(x).trim() !== ''))
         .map((r, n) => { const o = { _baris: hi + n + 2 }; kol.forEach((c, i) => { o[c.k] = idx[i] >= 0 ? nilaiSel(r[idx[i]], c.tipe) : ''; }); return o; });
       if (S.xls.key === 'dosen' || S.xls.key === 'akun') S.xls.rows.forEach(r => { if (r.inisial) r.inisial = r.inisial.toUpperCase(); if (r.username) r.username = r.username.toLowerCase(); });
@@ -3507,8 +3563,8 @@ function tempelXls() {
   const kol = XLS[S.xls.key].kolom();
   const baris = teks.split(/\r?\n/).filter(l => l.trim()).map(l => l.split('\t'));
   let idx = kol.map((c, i) => i), mulai = 0;
-  const hi = baris[0].map(x => norm(x));
-  if (kol.filter(c => hi.includes(norm(c.h))).length >= Math.min(2, kol.length)) { idx = kol.map(c => hi.indexOf(norm(c.h))); mulai = 1; }
+  const hi = baris[0];
+  if (kol.filter(c => hi.some(x => cocokH(c, x))).length >= Math.min(2, kol.length)) { idx = kol.map(c => hi.findIndex(x => cocokH(c, x))); mulai = 1; }
   S.xls.rows = baris.slice(mulai).map((r, n) => { const o = { _baris: n + 1 + mulai }; kol.forEach((c, i) => { o[c.k] = idx[i] >= 0 ? nilaiSel((r[idx[i]] || '').trim(), c.tipe) : ''; }); return o; });
   if (S.xls.key === 'dosen' || S.xls.key === 'akun') S.xls.rows.forEach(r => { if (r.inisial) r.inisial = r.inisial.toUpperCase(); if (r.username) r.username = r.username.toLowerCase(); });
   S.xls.hasil = null; $('#xHasil').innerHTML = '';
@@ -3754,7 +3810,15 @@ function cetakDok(judul, isi) {
   w.document.close();
 }
 function ttd(list) {
-  return '<table class="ttd"><tr>' + list.map(x => '<td>' + esc(x[0]) + '<div class="l"></div><b><u>' + esc(x[1] || '(............................................)') + '</u></b></td>').join('') + '</tr></table>';
+  return '<table class="ttd"><tr>' + list.map(x => '<td>' + esc(x[0]) + '<div class="l"></div><b><u>' + esc(x[1] || '(............................................)') + '</u></b>' +
+    (x.length > 2 ? '<div>NIP. ' + esc(x[2] || '.............................') + '</div>' : '') + '</td>').join('') + '</tr></table>';
+}
+/** Koordinator program studi yang ditunjuk admin (nama & NIP untuk kolom tanda tangan). */
+function koorOf(prodi) {
+  const u = S.data.user;
+  if (u.koordinatorProdi === prodi) return { nama: u.nama, nip: u.nip || nipOf(u.nama) };
+  const d = (S.data.dosen || []).find(x => x.koor === prodi);
+  return d ? { nama: d.nama, nip: d.nip || nipOf(d.nama) } : { nama: '', nip: '' };
 }
 /** Kartu Bimbingan: logbook + status paraf + progres tahapan. */
 function cetakKartu(id) {
@@ -3833,7 +3897,7 @@ function cetakRekapNilai() {
     '<table class="t" style="margin-top:10px"><thead><tr><th>No</th><th>NIM</th><th>Nama</th><th>Kelas</th><th>Pembimbing</th><th>Rata P</th><th>Rata U</th><th>Nilai Akhir</th><th>Huruf</th><th>Status</th></tr></thead><tbody>' +
     R.map((x, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(x.h.nim) + '</td><td>' + esc(x.h.nama) + '</td><td>' + esc(x.o.kelas) + '</td><td>' + esc([x.o.pembimbing, x.o.pembimbing2].filter(Boolean).map(iniOf).join(' / ')) + '</td>' +
       '<td>' + f2(x.h.rataPemb) + '</td><td>' + f2(x.h.rataUji) + '</td><td><b>' + f2(x.h.akhir) + '</b></td><td><b>' + esc(x.h.huruf) + '</b></td><td>' + (x.o.kunci ? '<span class="ok">Diumumkan</span>' : x.h.lengkap ? 'Lengkap' : '<span class="no">Sementara</span>') + '</td></tr>').join('') +
-    '</tbody></table><div style="margin-top:8px;font-size:8.5pt;color:#475569">Skala huruf mutu: ' + esc(teksSkala(skalaOf(prodi, periodeTerpilih().ta, periodeTerpilih().semester))) + '</div>' + ttd([['Koordinator Program Studi ' + prodi, '']]) + '</div>';
+    '</tbody></table><div style="margin-top:8px;font-size:8.5pt;color:#475569">Skala huruf mutu: ' + esc(teksSkala(skalaOf(prodi, periodeTerpilih().ta, periodeTerpilih().semester))) + '</div>' + ttd([['Koordinator Program Studi ' + prodi, koorOf(prodi).nama, koorOf(prodi).nip]]) + '</div>';
   cetakDok('Rekap Nilai ' + prodi, isi);
 }
 function unduhRekapNilai() {

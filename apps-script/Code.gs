@@ -18,7 +18,7 @@
  *   • Mahasiswa    : login NIM + PIN — memantau kelompoknya (pembimbing,
  *                    tim penguji, jadwal), mengisi logbook bimbingan,
  *                    mengajukan progres tahapan TA.
- *   • Dosen        : login NIP/NIDN atau inisial + PIN — agenda bimbingan
+ *   • Dosen        : login NIP atau inisial + PIN — agenda bimbingan
  *                    & menguji, paraf logbook, menyetujui progres.
  *
  *  ALUR STATUS KELOMPOK
@@ -52,7 +52,9 @@ const CONFIG = {
   NAMA_INSTITUSI: 'Jurusan Teknik Kimia PNUP',
   KOTA_TTD: 'Makassar',
   FOLDER_PDF: 'ChemThesis - Laporan PDF',     // folder di Google Drive tempat PDF disimpan
-  // ketua & nipKetua dipakai di kolom tanda tangan laporan PDF (boleh dikosongkan)
+  // Tautan bawaan berkas panduan pengguna (tombol Panduan di halaman masuk & menu akun). Admin dapat menggantinya di Akun admin.
+  PANDUAN_URL: 'https://drive.google.com/file/d/1xAR-JhUCaQMkhIrPtP_sKujzEO400a-B/view?usp=sharing',
+  // ketua & nipKetua: cadangan nama/NIP di tanda tangan laporan PDF bila prodi belum punya koordinator yang ditunjuk admin
   PRODI: [
     { kode: 'Analisis Kimia', simbol: 'Ak', nomor: 1, warna: '#0d9488', ketua: '', nipKetua: '' },
     { kode: 'TKI',            simbol: 'Tk', nomor: 2, warna: '#d97706', ketua: '', nipKetua: '' },
@@ -127,7 +129,7 @@ const H_TTD = ['ID Kelompok', 'Seminar', 'Dokumen', 'NIM', 'Dosen', 'Peran', 'Wa
 const SEMINAR = ['Proposal', 'Hasil'];
 const DOK = { HADIR: 'Daftar Hadir', BA: 'Berita Acara' };
 const H_PER = ['Prodi', 'Tahun Akademik', 'Semester', 'Mode Pembentukan', 'Batas Pengajuan'];
-const H_DOSEN = ['Nama Dosen', 'NIP/NIDN', 'Prodi', 'Email', 'Inisial', 'Jabatan Fungsional', 'PIN Login', 'Koordinator Prodi'];
+const H_DOSEN = ['Nama Dosen', 'NIP', 'Prodi', 'Email', 'Inisial', 'Jabatan Fungsional', 'PIN Login', 'Koordinator Prodi'];
 const H_MHS = ['NIM', 'Nama', 'Prodi', 'Kelas', 'Angkatan', 'PIN Login', 'Aktif', 'Ketua Kelas'];
 const H_LOG = ['ID', 'ID Kelompok', 'Tanggal', 'Kegiatan Bimbingan', 'Catatan Mahasiswa', 'Ditulis Oleh (NIM)', 'Status', 'Catatan Dosen', 'Diparaf Oleh', 'Waktu Paraf', 'Dibuat'];
 const H_PROG = ['ID Kelompok', 'Tahap', 'Status', 'Catatan Mahasiswa', 'Diajukan Oleh', 'Tanggal Ajuan', 'Catatan Dosen', 'Diputuskan Oleh', 'Tanggal Keputusan'];
@@ -162,7 +164,7 @@ function doGet(e) {
  */
 function apiFungsi_() {
   return {
-    login: login, logout: logout, getData: getData, infoPublik: infoPublik, simpanPengumuman: simpanPengumuman, gantiMode: gantiMode, setKetuaKelas: setKetuaKelas, setKoordinator: setKoordinator,
+    login: login, logout: logout, getData: getData, infoPublik: infoPublik, simpanPengumuman: simpanPengumuman, simpanProfil: simpanProfil, gantiMode: gantiMode, setKetuaKelas: setKetuaKelas, setKoordinator: setKoordinator,
     saveKelompok: saveKelompok, deleteKelompok: deleteKelompok, saveJadwalBatch: saveJadwalBatch,
     saveKomposisi: saveKomposisi, savePenetapan: savePenetapan,
     saveDosen: saveDosen, deleteDosen: deleteDosen, saveAkun: saveAkun, gantiPin: gantiPin,
@@ -536,7 +538,7 @@ function hashPin_(pin) {
   return 'h:' + b.map(x => ('0' + (x & 255).toString(16)).slice(-2)).join('');
 }
 
-/** Mencari akun: Pengguna (username) → Mahasiswa (NIM) → Dosen (NIP/NIDN atau inisial). */
+/** Mencari akun: Pengguna (username) → Mahasiswa (NIM) → Dosen (NIP atau inisial). */
 function cariAkun_(un) {
   const u = readPengguna_().find(x => x.username === un);
   if (u) return { kunci: 'u:' + u.username, pin: u.pin, aktif: u.aktif, sh: sheetUser_(), row: u.row, kol: 2 };
@@ -648,7 +650,7 @@ function auth_(token) {
     const d = readDosen_().find(z => z.nama === id);
     if (d && k[0] === 'c' && !d.koor) k = 'd:' + d.nama;
     if (d) u = { src: 'd', role: k[0] === 'c' ? ROLE.KOOR : ROLE.DOSEN, username: d.nip || d.inisial, nama: d.nama, prodi: k[0] === 'c' ? d.koor : d.prodi,
-      inisial: d.inisial, koordinatorProdi: d.koor, pin: d.pin, row: d.row, sh: sheetDosen_(), kol: 7 };
+      inisial: d.inisial, koordinatorProdi: d.koor, nip: d.nip, email: d.email, jabatan: d.jabatan, prodiDosen: d.prodi, pin: d.pin, row: d.row, sh: sheetDosen_(), kol: 7 };
   }
   if (!u) throw new Error('SESI_HABIS: akun tidak aktif.');
   cache.put('S_' + token, k, CONFIG.SESI_JAM * 3600);
@@ -765,7 +767,8 @@ function getData(token) {
     periodeAktif: periodeAktif_(), bulanGanjil: CONFIG.BULAN_MULAI_GANJIL, bulanGenap: CONFIG.BULAN_MULAI_GENAP,
     komposisi: readKomposisi_().filter(x => u.role === ROLE.ADMIN || x.prodi === u.prodi || !pengelola_(u)),
     susunanDefault: CONFIG.SUSUNAN_DEFAULT, jabatan: CONFIG.JABATAN, tahapan: CONFIG.TAHAPAN,
-    user: { username: u.username, nama: u.nama, role: u.role, prodi: u.prodi, kelas: u.kelas, nim: u.nim || '', inisial: u.inisial || '', ketuaKelas: !!u.ketuaKelas, koordinatorProdi: u.koordinatorProdi || '' },
+    user: { username: u.username, nama: u.nama, role: u.role, prodi: u.prodi, kelas: u.kelas, nim: u.nim || '', inisial: u.inisial || '', ketuaKelas: !!u.ketuaKelas, koordinatorProdi: u.koordinatorProdi || '',
+      dosen: u.src === 'd', nip: u.nip || '', email: u.email || '', jabatan: u.jabatan || '', prodiDosen: u.prodiDosen || '' },
     jadwal: lihat.map(tanpaRow_), slot: slot, penetapan: penetapan, sekelas: sekelas,
     pengaturan: readPengaturan_().filter(x => u.role === ROLE.ADMIN || x.prodi === u.prodi), modeDefault: CONFIG.MODE_DEFAULT,
     hariIni: Utilities.formatDate(new Date(), tz_(), 'yyyy-MM-dd'),
@@ -1084,6 +1087,39 @@ function saveDosen(token, p) {
       tulisBaris_(sh, sh.getLastRow() + 1, [d.nama, d.nip, d.prodi, d.email, d.inisial, d.jabatan, '']);
     }
     return { ok: true, message: d.old ? 'Data dosen diperbarui.' : 'Dosen ditambahkan.', data: getData(token) };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/**
+ * Dosen (termasuk koordinator) memperbarui profilnya sendiri: nama bergelar, NIP, email, jabatan fungsional.
+ * Prodi homebase dan inisial tetap diatur admin/koordinator karena dipakai sebagai kunci penugasan.
+ */
+function simpanProfil(token, p) {
+  const u = auth_(token);
+  if (u.src !== 'd') return { ok: false, message: 'Profil yang dapat diubah sendiri khusus akun dosen.' };
+  p = p || {};
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const list = readDosen_(), ex = list.find(x => x.row === u.row && x.nama === u.nama);
+    if (!ex) return { ok: false, message: 'Data dosen tidak ditemukan. Muat ulang halaman.' };
+    const d = { nama: teks_(p.nama) || ex.nama, nip: teks_(p.nip).replace(/\s+/g, ''), email: teks_(p.email), jabatan: p.jabatan === undefined ? ex.jabatan : normJabatan_(p.jabatan) };
+    if (/[;:]/.test(d.nama)) return { ok: false, message: 'Nama tidak boleh mengandung tanda ; atau :' };
+    if (d.nip && !/^[0-9]{8,20}$/.test(d.nip)) return { ok: false, message: 'NIP hanya berisi angka (8 sampai 20 digit).' };
+    if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return { ok: false, message: 'Format email tidak valid.' };
+    const lain = list.filter(x => x.row !== ex.row);
+    if (lain.some(x => norm_(x.nama) === norm_(d.nama))) return { ok: false, message: 'Nama "' + d.nama + '" sudah dipakai dosen lain.' };
+    if (d.nip && (lain.some(x => x.nip === d.nip) || readMahasiswa_().some(m => m.nim === d.nip) || readPengguna_().some(a => a.username === d.nip)))
+      return { ok: false, message: 'NIP ' + d.nip + ' sudah dipakai akun lain.' };
+    tulisBaris_(sheetDosen_(), ex.row, [d.nama, d.nip, ex.prodi, d.email, ex.inisial, d.jabatan, ex.pin]);
+    if (norm_(ex.nama) !== norm_(d.nama)) {
+      gantiNamaDosen_(ex.nama, d.nama);
+      const cache = CacheService.getScriptCache(), k = cache.get('S_' + token);
+      if (k) cache.put('S_' + token, k[0] + ':' + d.nama, CONFIG.SESI_JAM * 3600);
+    }
+    return { ok: true, message: 'Profil diperbarui.', data: getData(token) };
   } finally {
     lock.releaseLock();
   }
@@ -1985,7 +2021,7 @@ function infoMasuk_() {
   const p = PropertiesService.getScriptProperties();
   let a = null;
   try { a = JSON.parse(p.getProperty('PENGUMUMAN') || 'null'); } catch (e) { a = null; }
-  return { pengumuman: a, panduan: p.getProperty('PANDUAN_URL') || '' };
+  return { pengumuman: a, panduan: p.getProperty('PANDUAN_URL') || CONFIG.PANDUAN_URL || '' };
 }
 /** Data publik untuk halaman masuk (tanpa token): pengumuman yang masih berlaku dan tautan panduan. */
 function infoPublik() {
@@ -2470,7 +2506,7 @@ function buatLaporanPdf(token, opt) {
 
 let _labelSeminar = 'SEMINAR PROPOSAL';
 function htmlLaporan_(prodiList, data, semua, ta, sem) {
-  const tz = tz_();
+  const tz = tz_(), DSN = readDosen_();
   const dicetak = tglIndo_(Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd'), false);
   const jam = Utilities.formatDate(new Date(), tz, 'HH:mm');
   const teksPeriode = ta ? 'Tahun Akademik ' + ta + ' &middot; Semester ' + sem : 'Semua Tahun Akademik &amp; Semester';
@@ -2512,6 +2548,7 @@ function htmlLaporan_(prodiList, data, semua, ta, sem) {
   const ini = {}; readDosen_().forEach(d => { ini[norm_(d.nama)] = d.inisial; });
   const dg = n => n ? h_(n) + (ini[norm_(n)] ? ' <span class="ini">' + ini[norm_(n)] + '</span>' : '') : '';
   const halaman = prodiList.map((p, idx) => {
+    const kd = DSN.find(d => d.koor === p.kode), kp = kd ? { nama: kd.nama, nip: kd.nip } : { nama: p.ketua, nip: p.nipKetua };
     const L = data.filter(o => o.prodi === p.kode)
       .sort((a, b) => ((a.tanggal || '9999') + a.mulai).localeCompare((b.tanggal || '9999') + b.mulai));
     const bentrok = {};
@@ -2577,8 +2614,8 @@ function htmlLaporan_(prodiList, data, semua, ta, sem) {
             <tbody>${rek}</tbody></table></td>
           <td style="vertical-align:top"><div class="sub">Pengesahan</div>
             <div style="margin:4px 0 8px 0"><span class="stamp ${nCf ? 'bad' : ''}">${nCf ? 'TERDAPAT ' + nCf + ' JADWAL BENTROK' : 'BEBAS BENTROK DOSEN'}</span></div>
-            <table class="ttd"><tr><td>${h_(CONFIG.KOTA_TTD)}, ${dicetak}<br>Ketua Program Studi ${h_(p.kode)}<br><br><br><br><br>
-              <b><u>${p.ketua ? h_(p.ketua) : '(.......................................................)'}</u></b><br>NIP. ${p.nipKetua ? h_(p.nipKetua) : '...................................'}</td></tr></table></td>
+            <table class="ttd"><tr><td>${h_(CONFIG.KOTA_TTD)}, ${dicetak}<br>Koordinator Program Studi ${h_(p.kode)}<br><br><br><br><br>
+              <b><u>${kp.nama ? h_(kp.nama) : '(.......................................................)'}</u></b><br>NIP. ${kp.nip ? h_(kp.nip) : '...................................'}</td></tr></table></td>
         </tr></table>`;
     }
     return `<div class="hal${idx === prodiList.length - 1 ? ' akhir' : ''}">${kop}${ring}${isi}
