@@ -9,7 +9,6 @@ Browser ──► GitHub Pages (index.html)
               │  fetch POST {fn, args}
               ▼
         Apps Script Web App (/exec)  ──►  Google Sheets (database)
-                                     └─►  Google Drive (PDF laporan)
 ```
 
 ## Alur singkat
@@ -64,17 +63,22 @@ Fitur Excel memakai pustaka SheetJS dari `cdnjs.cloudflare.com`, jadi perangkat 
 - **Syarat seminar hasil.** Nilai seminar proposal sudah dikunci dan minimal 8 bimbingan sudah diparaf (`CONFIG.MIN_BIMBINGAN`). Bentrok jadwal diperiksa lintas kedua seminar.
 - **Nilai.** Kedua seminar masing-masing memakai rumus 45% pembimbing + 55% penguji.
 - **Berita acara per mahasiswa.** Diisi oleh Ketua/Sekretaris penguji atau koordinator, berisi judul yang diterima dan keputusan Lulus atau Ujian Ulang. Nilai baru bisa dikunci setelah berita acara diisi.
-- **Tanda tangan elektronik.** Tim penguji dan pembimbing menekan *Hadir & tanda tangani* (daftar hadir). Ketua, Sekretaris, P1, dan P2 menekan *Tanda tangani berita acara*. Jika isi berita acara diubah, tanda tangannya dibatalkan.
+- **Tanda tangan elektronik.** Tim penguji dan pembimbing menekan *Hadir & tanda tangani* (daftar hadir). Ketua, Sekretaris, P1, dan P2 menekan *Tanda tangani berita acara*. Jika isi berita acara diubah, tanda tangannya dibatalkan. Gambar tanda tangan dosen (digambar atau diunggah di *Profil saya*, disimpan berversi di sheet *Spesimen TTD*) dicetak di samping QR. Jika belum ada, ruangnya dikosongkan untuk tanda tangan basah.
 - **Profil saya.** Dosen dapat memperbarui sendiri nama bergelar, NIP, email, dan jabatan fungsional dari menu akun. NIP koordinator otomatis dicetak di kolom tanda tangan rekap nilai dan laporan jadwal PDF.
 - **QR verifikasi.** Setiap tanda tangan dan dokumen punya kode QR yang mengarah ke `URL_WEB_APP?verif=KODE`, yaitu halaman verifikasi dari Apps Script.
 - **Skala huruf mutu** diatur koordinator per prodi dan periode di tab Penilaian (sheet *Skala Nilai*). Jika belum diatur, dipakai `CONFIG.SKALA_HURUF`. Skala terkunci bila ada nilai yang sudah diumumkan.
-- Sheet baru: *Berita Acara* dan *Tanda Tangan*.
+- Sheet baru: *Berita Acara*, *Tanda Tangan*, dan *Spesimen TTD* (dibuat otomatis).
+- **Hapus atau batalkan kelompok.** Kelompok yang belum berjalan dapat dihapus. Kelompok yang sudah diverifikasi atau terjadwal dibatalkan dengan alasan (status *Dibatalkan*) dan dapat dipulihkan.
+- **PIN** harus tepat 6 angka, bukan 123456.
+- **Laporan PDF** langsung diunduh dan tidak disimpan di Google Drive, sehingga aplikasi tidak meminta izin Drive.
 
 ## Unggah Excel
 
 - **Daftar Mahasiswa** (tab Mahasiswa): satu baris = satu mahasiswa. Kolomnya NIM, Nama, Kelas, Angkatan, dan Ketua Kelas (Ya/Tidak).
-- **Kelompok Bimbingan** (tombol Bentuk Kelompok): satu baris = satu kelompok. Kolomnya NIM 1, Nama 1, NIM 2, Nama 2, Pembimbing 1, Pembimbing 2, dan Judul TA. Nama dicocokkan dengan NIM. Jika judul terisi, kelompok langsung Diverifikasi.
-- **Jadwal & Tim Penguji** memiliki kolom Seminar. File jadwal proposal ditolak bila saklar sedang di Hasil, dan sebaliknya.
+- **Kelompok Bimbingan** (tombol Bentuk Kelompok), format menurun: satu baris = satu mahasiswa dengan kolom Kelompok, NIM, Nama Mahasiswa, Pembimbing, dan Judul TA. Baris pertama kelompok menjadi Pembimbing 1 dan baris kedua menjadi Pembimbing 2. Nama dicocokkan dengan NIM. Jika judul terisi, kelompok langsung Diverifikasi.
+- **Usulan Kelompok** (ketua kelas), format menurun: Kelompok, NIM, Nama Mahasiswa, Judul Sementara, Calon Pembimbing 1, Calon Pembimbing 2. Urutan baris menjadi urutan pilihan (P1 paling banyak 3, P2 paling banyak 2).
+- **Tim Penguji & Jadwal**, format menurun per NIM: kolom Penguji dibaca sesuai susunan tim prodi (Ketua, Sekretaris, Anggota), ditambah Seminar, Tanggal, Jam Mulai, Jam Selesai, dan Tempat di baris pertama.
+- Sel yang kosong ikut baris di atasnya, jadi sel yang digabung (*merge*) tetap terbaca. Format lama satu baris per kelompok tetap diterima.
 - Semua template juga bisa **ditempel** langsung dari Excel atau Google Sheets. Pratinjau menampilkan nama dosen hasil terjemahan inisial. NIP pada dokumen diambil dari sheet *Dosen* (kolom NIP).
 
 ## Langkah 1 — Siapkan Apps Script (server & database)
