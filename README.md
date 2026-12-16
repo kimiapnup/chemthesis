@@ -41,9 +41,27 @@ Fitur Excel memakai pustaka SheetJS dari `cdnjs.cloudflare.com`, jadi perangkat 
 |---|---|
 | `index.html` | Tampilan aplikasi yang dibuka dari GitHub Pages |
 | `apps-script/Code.gs` | Kode server: tempel ke proyek Apps Script |
-| `apps-script/Index.html` | Salinan tampilan untuk dibuka langsung dari Apps Script (cadangan) |
+| `apps-script/Index.html` | Salinan tampilan untuk dibuka langsung dari Apps Script (cadangan, isinya sama dengan `index.html`) |
 | `apps-script/appsscript.json` | Manifest Apps Script (zona waktu, akses web app) |
-| `.nojekyll` | Supaya GitHub Pages menyajikan file apa adanya |
+| `Panduan ChemThesis.pdf` | Panduan pengguna per peran (41 halaman, termasuk sisipan pembaruan 16 Desember 2026) |
+| `.nojekyll` | Supaya GitHub Pages menyajikan file apa adanya (file kosong) |
+| `.gitignore` | Mencegah kredensial clasp/Google ikut ter-*commit* |
+
+> Saat mengunggah lewat situs GitHub, pastikan nama `.nojekyll` dan `.gitignore` tetap diawali titik. Jika browser mengubahnya menjadi `download`, ganti namanya kembali di GitHub.
+
+## Pembaruan 16 Desember 2026
+
+- **Tema Biasa & Signature.** Mode *Ketua Kelas* dan *Koordinator* memakai tema gelap elegan (latar hitam pekat, tulisan gading, aksen emas sampanye); mode *Mahasiswa*, *Dosen*, dan akun *Admin* tetap terang. Tema berganti seketika saat pindah mode. Dokumen cetak tetap putih.
+- **Reset PIN satuan** (tombol 🔑 di tiap baris, aksi server `resetPinSatu`):
+
+  | Peran | PIN mahasiswa | PIN dosen |
+  |---|---|---|
+  | Admin | semua | semua, termasuk koordinator |
+  | Koordinator | prodinya, termasuk ketua kelas | dosen homebase prodinya, kecuali dirinya |
+  | Ketua kelas | teman sekelas, kecuali dirinya | – |
+
+  PIN baru tampil sekali. Setiap reset tercatat di sheet **Log Reset PIN** (dibuat otomatis). Hak akses diperiksa di server, bukan hanya disembunyikan di tampilan.
+- **Tombol konfirmasi** kini sesuai tindakannya: *Tunjuk/Pulihkan/Ajukan* (teal), *Hapus/Cabut/Batalkan/Reset* (merah), *Kunci & umumkan* (emas). Sebelumnya menunjuk ketua kelas atau koordinator menampilkan tombol merah "Hapus".
 
 ---
 
@@ -69,7 +87,7 @@ Fitur Excel memakai pustaka SheetJS dari `cdnjs.cloudflare.com`, jadi perangkat 
 - **Skala huruf mutu** diatur koordinator per prodi dan periode di tab Penilaian (sheet *Skala Nilai*). Jika belum diatur, dipakai `CONFIG.SKALA_HURUF`. Skala terkunci bila ada nilai yang sudah diumumkan.
 - Sheet baru: *Berita Acara*, *Tanda Tangan*, dan *Spesimen TTD* (dibuat otomatis).
 - **Hapus atau batalkan kelompok.** Kelompok yang belum berjalan dapat dihapus. Kelompok yang sudah diverifikasi atau terjadwal dibatalkan dengan alasan (status *Dibatalkan*) dan dapat dipulihkan.
-- **PIN** harus tepat 6 angka, bukan 123456.
+- **PIN** harus tepat 6 angka, bukan 123456. PIN mahasiswa dapat direset satu per satu oleh ketua kelas (teman sekelas), koordinator, atau admin; PIN dosen oleh koordinator (homebase prodinya) atau admin.
 - **Laporan PDF** langsung diunduh dan tidak disimpan di Google Drive, sehingga aplikasi tidak meminta izin Drive.
 
 ## Unggah Excel
@@ -160,6 +178,7 @@ Bila Anda memilih *New deployment* (bukan *Manage deployments*), URL akan beruba
 | "Tidak dapat menghubungi server" | URL salah, atau akses deployment bukan *Anyone*. Cek dengan `.../exec?api=ping` |
 | Muncul halaman login Google / error 401–403 | Akses deployment masih *Only myself* atau *Anyone with Google account* |
 | Perubahan Code.gs tidak berpengaruh | Belum membuat *New version* di Manage deployments |
+| Tombol 🔑 menampilkan "Fungsi tidak dikenal: resetPinSatu" | `index.html` sudah baru tetapi `Code.gs` di Apps Script belum diganti atau belum dibuat *New version* |
 | Jam/tanggal bergeser | Samakan zona waktu Spreadsheet (**File → Settings**) dan Apps Script dengan `Asia/Makassar` |
 
 ## Domain sendiri (opsional)
@@ -167,4 +186,4 @@ Bila Anda memilih *New deployment* (bukan *Manage deployments*), URL akan beruba
 Di **Settings → Pages → Custom domain**, isi misalnya `chemthesis.tekkim.pnup.ac.id`. Lalu minta pengelola DNS kampus menambahkan **CNAME** ke `<username>.github.io`.
 
 ## Panduan pengguna
-Lihat `Panduan ChemThesis.pdf` (31 halaman) untuk panduan lengkap per peran.
+Lihat `Panduan ChemThesis.pdf` (41 halaman) untuk panduan lengkap per peran. Halaman sisipan **P1–P4** (setelah Daftar Isi) menjelaskan pembaruan 16 Desember 2026 dan menggantikan jawaban "Lupa PIN" di Bab 12.

@@ -883,6 +883,78 @@ html,body{max-width:100%;overflow-x:hidden}
 .sigview{min-height:70px;border:1px dashed var(--line2);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:8px;background:#fff}
 .sigview img{max-height:70px;max-width:100%}
 #sigCv{width:100%;height:auto;aspect-ratio:480/180;border:1.5px solid #99f6e4;border-radius:12px;background:repeating-linear-gradient(transparent 0 70%,#e2e8f0 70% calc(70% + 1px),transparent calc(70% + 1px));touch-action:none;cursor:crosshair}
+
+/* ================= TEMA SIGNATURE (gelap elegan) — Ketua Kelas & Koordinator ================= */
+body.sig{--bg:#0a0b0f;--panel:rgba(20,22,28,.94);--panel2:#181b22;--card:#14161c;--card2:#1b1e25;--line:rgba(201,169,97,.12);--line2:rgba(231,227,218,.15);
+  --text:#ece8df;--muted:#a8a397;--dim:#7f7b71;--teal:#6fcabd;--amber:#e8c37a;--violet:#b9a8f2;--blue:#9db8e6;--red:#f0a1a1;--green:#8fd3ae;--gold:#c9a961;--gold2:#c9a961;color-scheme:dark}
+body.sig ::selection{background:rgba(201,169,97,.35)}
+body.sig ::-webkit-scrollbar-thumb{background:rgba(231,227,218,.18)}
+body.sig .bg{background:var(--bg)}
+body.sig .bg::before{opacity:.06}
+body.sig .mol{opacity:.12}
+body.sig .top{background:#0d0f14;border-bottom:1px solid rgba(201,169,97,.55);box-shadow:0 10px 30px -18px rgba(0,0,0,.8)}
+body.sig .jur small,body.sig .uchip small,body.sig .top .per{color:#e6cf97}
+body.sig .brand b span{background:linear-gradient(90deg,#e6cf97,#c9a961);-webkit-background-clip:text;background-clip:text}
+body.sig .semsw button.on,body.sig #modeSw button.on{background:#c9a961;color:#1c1405;box-shadow:none}
+body.sig .hero h1{font-weight:700;letter-spacing:-.01em;color:#f5f1e8}
+body.sig .hero h1 em{background:linear-gradient(90deg,#e6cf97,#c9a961);-webkit-background-clip:text;background-clip:text}
+body.sig .stat,body.sig .tile,body.sig .todo,body.sig .langkah-wrap{background:var(--card);border-color:rgba(201,169,97,.2);box-shadow:0 10px 30px -18px rgba(0,0,0,.7)}
+body.sig .stat .v,body.sig .tile .sy{font-weight:600;text-shadow:none}
+body.sig .stat .ic,body.sig .stat:nth-child(even) .ic{background:rgba(201,169,97,.1)}
+body.sig .stat.bad{background:var(--card);border-color:rgba(240,161,161,.35)}
+body.sig .panel{background:var(--panel);box-shadow:0 18px 50px -30px rgba(0,0,0,.8)}
+body.sig .tabs,body.sig .seg2{background:#101217;border-color:var(--line)}
+body.sig .tabs button.on,body.sig .seg2 button.on{background:#22262f;color:#f5f1e8;box-shadow:inset 0 -2px 0 #c9a961}
+body.sig .seg2 button{background:transparent;color:var(--muted)}
+body.sig th,body.sig #view .gtab thead th:nth-child(-n+2){background:#111318;color:var(--muted)}
+body.sig td{border-color:var(--line)}
+body.sig table.kel td:last-child,body.sig table.kel th:last-child,body.sig #view .gtab th:nth-child(-n+2),body.sig #view .gtab td:nth-child(-n+2){background:var(--card)}
+body.sig .dlg{background:#14161c;border-color:rgba(201,169,97,.25);box-shadow:0 40px 120px -30px rgba(0,0,0,.9)}
+body.sig .ov{background:rgba(0,0,0,.6)}
+body.sig .inp,body.sig .search input,body.sig .sel,body.sig .gtab .gi,body.sig select.inp option,body.sig select.inp optgroup,body.sig .cari-pop input{background:#0f1116;color:var(--text);border-color:var(--line2);color-scheme:dark}
+body.sig .inp:focus{border-color:rgba(201,169,97,.6);box-shadow:0 0 0 3px rgba(201,169,97,.15)}
+body.sig .inp.warn,body.sig .gtab .gi.warn{background:rgba(240,161,161,.08)}
+body.sig .ro,body.sig .kls,body.sig .slot .pp span.r{background:#1b1e25;color:var(--muted)}
+body.sig .card,body.sig .slot,body.sig .ag,body.sig .lk2,body.sig .pcard,body.sig .nx,body.sig .seg button,body.sig .opsi3 button,body.sig .komp .kp,
+body.sig .chips button,body.sig .alur button,body.sig .semtab button,body.sig .posisi button,body.sig .todo li button,body.sig .toast,body.sig .menu,body.sig .cari-pop{background:var(--card);border-color:var(--line2);color:var(--text)}
+body.sig .card{border-color:rgba(201,169,97,.18)}
+body.sig .chips button.on{background:#c9a961;color:#1c1405;border-color:#c9a961}
+body.sig .menu button:hover,body.sig .lk:hover,body.sig .lk2 li:hover,body.sig .mnav nav a:hover{background:#1f232b}
+body.sig .banner,body.sig .alert.info,body.sig .addm,body.sig .tahap .cd,body.sig .jr div,body.sig .todo li.info button,body.sig .alur.in,body.sig details.tempel,body.sig .semtab,body.sig .mnav nav,body.sig table.kartu tr:nth-child(even){background:#111318;color:var(--muted)}
+body.sig .banner b,body.sig .alert b{color:var(--text)}
+body.sig .banner.gold{background:linear-gradient(90deg,rgba(201,169,97,.1),transparent);border-left-color:#c9a961}
+body.sig .alert.ok,body.sig .hik,body.sig .lg .cd,body.sig .jr div.ok{background:rgba(143,211,174,.07);border-color:rgba(143,211,174,.3);color:#a9dcc0}
+body.sig .alert.bad,body.sig .lg .cd.rev,body.sig .nx.bad,body.sig .slot.cf,body.sig .gtab tr.cf td,body.sig #view .gtab tr.cf td:nth-child(-n+2){background:rgba(240,161,161,.07);border-color:rgba(240,161,161,.35);color:#f3b8b8}
+body.sig .alert.bad b.t{color:#f7c6c6}
+body.sig .bulk,body.sig .fchip,body.sig .drop,body.sig .lk.now,body.sig .lk2 li.now,body.sig .jr div.now,body.sig tr.kini td,body.sig .gtab tr.sel td,body.sig #view .gtab tr.sel td:nth-child(-n+2){background:rgba(201,169,97,.08);border-color:rgba(201,169,97,.35)}
+body.sig .pill{background:rgba(232,195,122,.1);color:#e8c37a;border-color:rgba(232,195,122,.3)}
+body.sig .pill.g{background:rgba(143,211,174,.1);color:#8fd3ae;border-color:rgba(143,211,174,.3)}
+body.sig .pill.gd,body.sig .todo-h .tag,body.sig .alur .hapus,body.sig .fchip button{background:rgba(201,169,97,.14);color:#e6cf97;border-color:rgba(201,169,97,.35)}
+body.sig .ini{background:rgba(157,184,230,.14);color:#c4d4f0}
+body.sig .langkah-h .tag{background:#1b1e25;color:#c4d4f0}
+body.sig .load .track,body.sig .bar2,body.sig .steps .s i,body.sig .steps .s::before,body.sig .tahap .n,body.sig .lk .no,body.sig .lk2 li .no,body.sig .pcard .bar i{background:#262a33;color:var(--muted)}
+body.sig .opsi3 .ic{background:rgba(111,202,189,.1)}body.sig .opsi3 button.gold .ic{background:rgba(201,169,97,.14)}
+body.sig .btn{background:#1b1e25;border-color:var(--line2);color:var(--text)}
+body.sig .btn:hover{background:#232731;border-color:rgba(201,169,97,.45)}
+body.sig .btn.ghost{background:transparent}
+body.sig .btn.pri,body.sig .btn.gold{background:#c9a961;color:#1c1405;border:0;box-shadow:0 8px 22px -12px rgba(201,169,97,.7)}
+body.sig .btn.danger{background:transparent;color:#f0a1a1;border-color:rgba(240,161,161,.4)}
+body.sig .btn.ok{background:#2f6b52;border-color:#2f6b52;color:#ecf7f1}
+body.sig .ib:hover{background:#232731}
+body.sig .cnt,body.sig .semtab .n{background:#b85c5c}
+body.sig .cari-pop li.on,body.sig .mnav nav a.on{background:rgba(201,169,97,.12);color:#e6cf97;box-shadow:none}
+@media (max-width:640px){body.sig .dlg .fo{background:#14161c}body.sig .tw{background:none}}
+body.sig .mtitle b,body.sig .todo-h b,body.sig .lk2-h b,body.sig #view h2,body.sig .lk2 li.ok b{color:#f5f1e8}
+body.sig .mtitle span,body.sig .mtitle em{color:var(--muted)}
+body.sig .judul,body.sig .place,body.sig .lg .c,body.sig .mnav nav a{color:#d6d1c6}
+body.sig .steps .s.now i,body.sig .lk2 li.ok .no{background:#c9a961;color:#1c1405;box-shadow:0 0 0 4px rgba(201,169,97,.18)}body.sig .steps .s.now{color:#e6cf97}
+body.sig .pinlist td.p{color:#e6cf97}
+/* warna terang yang ditulis langsung di dalam elemen (inline) */
+body.sig [style*="background:#fff"],body.sig [style*="background: #fff"],body.sig [style*="background:#f8fafc"],body.sig [style*="background:#f1f5f9"],body.sig [style*="background:#fafcff"]{background:var(--card)!important}
+body.sig [style*="background:#ecfdf5"],body.sig [style*="background:#f0fdfa"]{background:rgba(143,211,174,.08)!important}
+body.sig [style*="background:#fffbeb"],body.sig [style*="background:#fef3c7"]{background:rgba(201,169,97,.1)!important}
+body.sig [style*="background:#fff1f3"],body.sig [style*="background:#fff5f7"]{background:rgba(240,161,161,.08)!important}
+body.sig [style*="color:#0f172a"],body.sig [style*="color:#0b2a5b"],body.sig [style*="color:#334155"],body.sig [style*="color:#475569"]{color:var(--text)!important}
 </style>
 </head>
 <body>
@@ -1652,7 +1724,7 @@ function teksBentrok(c) {
 }
 
 /* ========================== LOGIN ========================== */
-function tampil(app) { if (!app) { acakPetuah(); siapkanMasuk(); } F('login').style.display = app ? 'none' : ''; F('app').style.display = app ? 'block' : 'none'; }
+function tampil(app) { if (!app) { document.body.classList.remove('sig'); acakPetuah(); siapkanMasuk(); } F('login').style.display = app ? 'none' : ''; F('app').style.display = app ? 'block' : 'none'; }
 /** Petuah & falsafah Sulawesi Selatan/Barat — diacak setiap halaman masuk dibuka. */
 const PETUAH = [
   ['Bugis', 'Resopa temmangingngi namalomo naletei pammase Dewata.', 'Hanya kerja keras yang pantang menyerah yang akan mendatangkan rahmat Tuhan.'],
@@ -1746,7 +1818,7 @@ function gantiAkun() {
   setTimeout(() => F('lUser').focus(), hp() ? 700 : 50);
 }
 function lihatPin(b) { const p = F('lPin'), t = p.type === 'password'; p.type = t ? 'text' : 'password'; b.textContent = t ? 'Sembunyikan' : 'Lihat'; }
-function lupaPin() { F('lErr').innerHTML = '<div class="alert info">' + ICON.info + '<div>PIN direset oleh <b>koordinator program studi</b> (untuk mahasiswa dan dosen) atau <b>admin jurusan</b>. Hubungi mereka untuk mendapatkan PIN baru.</div></div>'; }
+function lupaPin() { F('lErr').innerHTML = '<div class="alert info">' + ICON.info + '<div>PIN mahasiswa dapat direset oleh <b>ketua kelas</b>, <b>koordinator program studi</b>, atau <b>admin jurusan</b>; PIN dosen oleh <b>koordinator program studi</b> (dosen homebase prodinya) atau <b>admin jurusan</b>. Hubungi mereka untuk mendapatkan PIN baru.</div></div>'; }
 function bukaVerif() { const v = F('lVer'), on = v.style.display === 'none'; v.style.display = on ? '' : 'none'; if (on) setTimeout(() => F('lVerKode').focus(), 50); }
 async function periksaKode() {
   const k = F('lVerKode').value.trim(), out = F('lVerHasil'); if (!k) return;
@@ -1813,11 +1885,12 @@ function render() {
   const u = S.data.user;
   const mode = isMhs() ? 'mhs' : isDosen() ? 'dosen' : (isAdmin() && S.prodiF === 'ALL') ? 'admin' : 'koor';
   S.mode = mode;
+  document.body.classList.toggle('sig', isKetua() || isKoor());
   renderPeriode();
   if (mode === 'koor' && !isKetua()) { if (S.view === 'pembimbing') { S.view = 'pengaturan'; S.setSec = 'periode'; } if (S.view === 'dosen') { S.view = 'pengaturan'; S.setSec = 'dosen'; } }
   if (mode === 'dosen') { if (S.view === 'menguji' || S.view === 'penilaian') S.view = 'seminar'; if (S.view === 'kalender') { S.view = 'seminar'; S.dsKal = true; } }
   const ri = isKetua() ? prodiInfo(u.prodi) : null;
-  $('#uchip').innerHTML = '<span class="av" style="background:' + warnaNama(u.nama) + '">' + esc(inisial(u.nama)) + '</span><div><b>' + esc(u.nama) + '</b><small>' + esc(u.role) + (u.prodi ? ' · ' + esc(u.prodi) : '') + (u.kelas ? ' · ' + esc(u.kelas) : '') + '</small></div>';
+  $('#uchip').innerHTML = '<span class="av" style="background:' + warnaNama(u.nama) + '">' + esc(inisial(u.nama)) + '</span><div><b>' + esc(u.nama) + '</b><small>' + (isKetua() || isKoor() ? '★ ' : '') + esc(u.role) + (u.prodi ? ' · ' + esc(u.prodi) : '') + (u.kelas ? ' · ' + esc(u.kelas) : '') + '</small></div>';
   F('mnSheet').style.display = S.data.ssUrl ? '' : 'none';
   if (isMhs()) {
     $('#heroEye').textContent = '⌬ Mahasiswa · ' + u.prodi + ' · Kelas ' + u.kelas + ' · NIM ' + u.nim;
@@ -2120,7 +2193,7 @@ function renderDosen() {
       '<td><div class="load"><div class="track"><i style="width:' + (d.bim / max * 100) + '%;background:var(--teal)"></i><i style="width:' + (d.uji / max * 100) + '%;background:var(--violet)"></i></div><span class="n">' + (d.bim + d.uji) + '</span></div></td>' +
       '<td class="mono">' + esc(d.email || '') + '<span class="ptag">' + (d.punyaPin ? '✓ PIN login aktif' : 'belum ada PIN') + '</span></td>' +
       '<td><div class="acts">' + (isAdmin() ? '<button class="btn sm' + (d.koor ? '' : ' ghost') + '" title="' + (d.koor ? 'Cabut penunjukan koordinator' : 'Tunjuk sebagai Koordinator Program Studi') + '" onclick="tunjukKoor(' + ix + ')">' + (d.koor ? '★ Cabut' : '☆ Koordinator') + '</button>' : '') +
-        '<button class="ib" title="Ubah" onclick="bukaFormDosen(S.data.dosen[' + ix + '])">' + ICON.edit + '</button><button class="ib del" title="Hapus" onclick="hapusDosen(' + ix + ')">' + ICON.del + '</button></div></td></tr>';
+        (isAdmin() || (isKoor() && d.prodi === S.data.user.prodi && d.nama !== S.data.user.nama) ? tombolResetPin('dosen', d.nama, d.nama) : '') + '<button class="ib" title="Ubah" onclick="bukaFormDosen(S.data.dosen[' + ix + '])">' + ICON.edit + '</button><button class="ib del" title="Hapus" onclick="hapusDosen(' + ix + ')">' + ICON.del + '</button></div></td></tr>';
   }).join('');
   const pinBar = '<div class="banner">' + ICON.key.replace('<svg', '<svg style="width:18px;height:18px;color:var(--teal)"') +
     '<div>Dosen masuk dengan <b>NIP</b> atau <b>inisial</b> + PIN untuk memantau bimbingan dan jadwal menguji. ' +
@@ -2383,8 +2456,18 @@ async function simpanKelompok() {
   } catch (e) { toast('Gagal menyimpan: ' + (e.message || e), 'bad'); }
   finally { btn.querySelector('span').textContent = lbl; btn.disabled = false; }
 }
-function konfirmasi(judul, pesan, onOk) {
-  $('#cOk').textContent = 'Hapus';
+/** Label & gaya tombol OK dibaca dari kata kerja judul; bisa ditimpa lewat opsi { label, gaya } ('danger' | 'pri' | 'gold' | ''). */
+const KONF_AKSI = [
+  [/^hapus/i, 'Hapus', 'danger'], [/^cabut/i, 'Cabut', 'danger'], [/^batalkan/i, 'Batalkan', 'danger'], [/^bubarkan/i, 'Bubarkan', 'danger'],
+  [/^tolak/i, 'Tolak', 'danger'], [/^reset pin/i, 'Reset PIN', 'danger'], [/^reset/i, 'Reset', 'danger'],
+  [/^tunjuk/i, 'Tunjuk', 'pri'], [/^pulihkan/i, 'Pulihkan', 'pri'], [/^ajukan/i, 'Ajukan', 'pri'], [/^kembalikan/i, 'Kembalikan', 'pri'],
+  [/^tetapkan/i, 'Tetapkan', 'pri'], [/^kunci/i, 'Kunci & umumkan', 'gold'], [/^buka kunci/i, 'Buka kunci', ''],
+  [/^tanda tangani/i, 'Tanda tangani', 'pri'], [/^cetak/i, 'Cetak', 'pri']
+];
+function konfirmasi(judul, pesan, onOk, opsi) {
+  const a = KONF_AKSI.find(x => x[0].test(String(judul).trim())) || [null, 'Ya, lanjutkan', 'pri'], o = opsi || {};
+  const label = o.label || a[1], gaya = o.gaya != null ? o.gaya : a[2];
+  $('#cOk').textContent = label; $('#cOk').className = 'btn' + (gaya ? ' ' + gaya : '');
   $('#cTitle').textContent = judul; $('#cMsg').innerHTML = pesan;
   F('cOk').onclick = async () => { tutup('mConfirm'); await onOk(); };
   buka('mConfirm');
@@ -2925,10 +3008,40 @@ function renderMhs() {
       (isPengelola() ? '<td>' + (m.punyaPin ? '<span class="pill g">✓ PIN</span>' : '<span class="muted">belum</span>') + '</td>' +
         '<td><div class="acts">' + (k ? '<button class="ib" title="Pantau" onclick="bukaDetail(\'' + k.id + '\')">' + ICON.eye + '</button>' : '') +
         '<button class="btn sm' + (m.ketua ? '' : ' ghost') + '" title="' + (m.ketua ? 'Cabut ketua kelas' : 'Tunjuk sebagai ketua kelas ' + esc(m.kelas)) + '" onclick="tunjukKetua(\'' + esc(m.nim) + '\',' + !m.ketua + ')">' + (m.ketua ? '★' : '☆') + '</button>' +
-        '<button class="ib" title="Ubah" onclick="bukaFormMhs(\'' + esc(m.nim) + '\')">' + ICON.edit + '</button><button class="ib del" title="Hapus" onclick="hapusMhs(\'' + esc(m.nim) + '\')">' + ICON.del + '</button></div></td>' : '') + '</tr>';
+        tombolResetPin('mhs', m.nim, m.nama) +
+        '<button class="ib" title="Ubah" onclick="bukaFormMhs(\'' + esc(m.nim) + '\')">' + ICON.edit + '</button><button class="ib del" title="Hapus" onclick="hapusMhs(\'' + esc(m.nim) + '\')">' + ICON.del + '</button></div></td>'
+      : isKetua() ? '<td>' + (m.punyaPin ? '<span class="pill g">✓ PIN</span>' : '<span class="muted">belum</span>') + '</td><td><div class="acts">' +
+        (m.nim === S.data.user.nim ? '<span class="muted" style="font-size:11.5px" title="PIN ketua kelas direset oleh koordinator">PIN Anda</span>' : tombolResetPin('mhs', m.nim, m.nama)) + '</div></td>' : '') + '</tr>';
   }).join('');
   $('#view').innerHTML = bar + '<div class="tw"><table style="min-width:900px"><thead><tr><th>#</th><th>NIM</th><th>Nama</th>' + (isAdmin() ? '<th>Prodi</th>' : '') +
-    '<th>Kelas</th><th>Angkatan</th><th>Kelompok ' + (pk === 'ALL' ? '' : esc(labelP(pk))) + '</th>' + (isPengelola() ? '<th>Login</th><th></th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+    '<th>Kelas</th><th>Angkatan</th><th>Kelompok ' + (pk === 'ALL' ? '' : esc(labelP(pk))) + '</th>' + (isPengelola() || isKetua() ? '<th>Login</th><th></th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+}
+/* ---------- reset PIN satuan (admin: mahasiswa & dosen · koordinator: mahasiswa prodinya · ketua kelas: teman sekelas) ---------- */
+function tombolResetPin(tipe, id, nama) {
+  return '<button class="ib" title="Reset PIN ' + esc(nama) + '" aria-label="Reset PIN ' + esc(nama) + '" onclick="resetPinUI(\'' + tipe + '\',\'' + esc(id).replace(/'/g, "\\'") + '\')">' + ICON.key + '</button>';
+}
+function resetPinUI(tipe, id) {
+  const x = tipe === 'dosen' ? (S.data.dosen || []).find(d => d.nama === id) : (S.data.mahasiswa || []).find(m => m.nim === id);
+  if (!x) return toast('Data tidak ditemukan.', 'bad');
+  const siapa = '<b>' + esc(x.nama) + '</b> (' + esc(tipe === 'dosen' ? (x.nip || x.inisial || '') : x.nim) + ')';
+  konfirmasi('Reset PIN ' + x.nama + '?', 'PIN lama ' + siapa + ' langsung tidak berlaku. PIN baru 6 angka ditampilkan <b>satu kali</b>; berikan langsung kepada yang bersangkutan.' +
+    (x.punyaPin ? '' : '<br><span class="muted">Belum punya PIN — reset sekaligus membuat PIN pertamanya.</span>'), async () => {
+    loading(true, 'Mereset PIN…');
+    try {
+      const r = await apiT('resetPinSatu', { tipe: tipe, id: id });
+      if (!r.ok) return toast(r.message, 'bad');
+      terapkan(r); tampilPinBaru(r.pin);
+    } catch (e) { toast(e.message || e, 'bad'); } finally { loading(false); }
+  });
+}
+function tampilPinBaru(p) {
+  S._pinTeks = [p.login, p.nama, p.kelas || '', p.pin].join('\t');
+  $('#pgTitle').textContent = 'PIN baru'; $('#pgSub').textContent = 'Login dengan ' + p.login + ' + PIN di bawah.';
+  $('#pgBody').innerHTML = '<div class="alert ok">' + ICON.ok + '<div><b>PIN ' + esc(p.nama) + ' sudah direset.</b> Salin sekarang — PIN tidak dapat dilihat lagi. Yang bersangkutan dapat menggantinya sendiri setelah masuk.</div></div>' +
+    '<div style="text-align:center;margin:18px 0 6px"><div class="muted" style="font-size:12px">' + esc(p.login) + (p.kelas ? ' · ' + esc(p.kelas) : '') + '</div>' +
+    '<div class="mono" style="font-size:38px;font-weight:800;letter-spacing:.3em;margin-top:6px;color:var(--text)">' + esc(p.pin) + '</div></div>';
+  $('#pgFoot').innerHTML = '<button class="btn" onclick="navigator.clipboard.writeText(\'' + esc(p.pin) + '\').then(() => toast(\'PIN disalin.\'))">' + ICON.list + 'Salin PIN</button><button class="btn pri" onclick="tutup(\'mPinGen\')">Selesai</button>';
+  buka('mPinGen');
 }
 function tunjukKetua(nim, jadi) {
   const m = (S.data.mahasiswa || []).find(x => x.nim === nim); if (!m) return;
