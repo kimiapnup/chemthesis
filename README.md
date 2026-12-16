@@ -41,27 +41,9 @@ Fitur Excel memakai pustaka SheetJS dari `cdnjs.cloudflare.com`, jadi perangkat 
 |---|---|
 | `index.html` | Tampilan aplikasi yang dibuka dari GitHub Pages |
 | `apps-script/Code.gs` | Kode server: tempel ke proyek Apps Script |
-| `apps-script/Index.html` | Salinan tampilan untuk dibuka langsung dari Apps Script (cadangan, isinya sama dengan `index.html`) |
+| `apps-script/Index.html` | Salinan tampilan untuk dibuka langsung dari Apps Script (cadangan) |
 | `apps-script/appsscript.json` | Manifest Apps Script (zona waktu, akses web app) |
-| `Panduan ChemThesis.pdf` | Panduan pengguna per peran (41 halaman, termasuk sisipan pembaruan 16 Desember 2026) |
-| `.nojekyll` | Supaya GitHub Pages menyajikan file apa adanya (file kosong) |
-| `.gitignore` | Mencegah kredensial clasp/Google ikut ter-*commit* |
-
-> Saat mengunggah lewat situs GitHub, pastikan nama `.nojekyll` dan `.gitignore` tetap diawali titik. Jika browser mengubahnya menjadi `download`, ganti namanya kembali di GitHub.
-
-## Pembaruan 16 Desember 2026
-
-- **Tema Biasa & Signature.** Mode *Ketua Kelas* dan *Koordinator* memakai tema gelap elegan (latar hitam pekat, tulisan gading, aksen emas sampanye); mode *Mahasiswa*, *Dosen*, dan akun *Admin* tetap terang. Tema berganti seketika saat pindah mode. Dokumen cetak tetap putih.
-- **Reset PIN satuan** (tombol 🔑 di tiap baris, aksi server `resetPinSatu`):
-
-  | Peran | PIN mahasiswa | PIN dosen |
-  |---|---|---|
-  | Admin | semua | semua, termasuk koordinator |
-  | Koordinator | prodinya, termasuk ketua kelas | dosen homebase prodinya, kecuali dirinya |
-  | Ketua kelas | teman sekelas, kecuali dirinya | – |
-
-  PIN baru tampil sekali. Setiap reset tercatat di sheet **Log Reset PIN** (dibuat otomatis). Hak akses diperiksa di server, bukan hanya disembunyikan di tampilan.
-- **Tombol konfirmasi** kini sesuai tindakannya: *Tunjuk/Pulihkan/Ajukan* (teal), *Hapus/Cabut/Batalkan/Reset* (merah), *Kunci & umumkan* (emas). Sebelumnya menunjuk ketua kelas atau koordinator menampilkan tombol merah "Hapus".
+| `.nojekyll` | Supaya GitHub Pages menyajikan file apa adanya |
 
 ---
 
@@ -82,12 +64,15 @@ Fitur Excel memakai pustaka SheetJS dari `cdnjs.cloudflare.com`, jadi perangkat 
 - **Nilai.** Kedua seminar masing-masing memakai rumus 45% pembimbing + 55% penguji.
 - **Berita acara per mahasiswa.** Diisi oleh Ketua/Sekretaris penguji atau koordinator, berisi judul yang diterima dan keputusan Lulus atau Ujian Ulang. Nilai baru bisa dikunci setelah berita acara diisi.
 - **Tanda tangan elektronik.** Tim penguji dan pembimbing menekan *Hadir & tanda tangani* (daftar hadir). Ketua, Sekretaris, P1, dan P2 menekan *Tanda tangani berita acara*. Jika isi berita acara diubah, tanda tangannya dibatalkan. Gambar tanda tangan dosen (digambar atau diunggah di *Profil saya*, disimpan berversi di sheet *Spesimen TTD*) dicetak di samping QR. Jika belum ada, ruangnya dikosongkan untuk tanda tangan basah.
+- **Dua tema.** Mahasiswa, dosen, dan admin memakai tema *Biasa* (terang). Koordinator dan ketua kelas memakai tema *Signature* (biru tua–hijau gelap seperti halaman masuk, aksen emas). Tema mengikuti mode aktif; header sama pada kedua tema; dokumen cetak tetap putih. Aturan gelapnya ada di blok CSS `SIG-AUTO` sampai `SIG-END` di `Index.html`.
 - **Profil saya.** Dosen dapat memperbarui sendiri nama bergelar, NIP, email, dan jabatan fungsional dari menu akun. NIP koordinator otomatis dicetak di kolom tanda tangan rekap nilai dan laporan jadwal PDF.
 - **QR verifikasi.** Setiap tanda tangan dan dokumen punya kode QR yang mengarah ke `URL_WEB_APP?verif=KODE`, yaitu halaman verifikasi dari Apps Script.
 - **Skala huruf mutu** diatur koordinator per prodi dan periode di tab Penilaian (sheet *Skala Nilai*). Jika belum diatur, dipakai `CONFIG.SKALA_HURUF`. Skala terkunci bila ada nilai yang sudah diumumkan.
 - Sheet baru: *Berita Acara*, *Tanda Tangan*, dan *Spesimen TTD* (dibuat otomatis).
 - **Hapus atau batalkan kelompok.** Kelompok yang belum berjalan dapat dihapus. Kelompok yang sudah diverifikasi atau terjadwal dibatalkan dengan alasan (status *Dibatalkan*) dan dapat dipulihkan.
-- **PIN** harus tepat 6 angka, bukan 123456. PIN mahasiswa dapat direset satu per satu oleh ketua kelas (teman sekelas), koordinator, atau admin; PIN dosen oleh koordinator (homebase prodinya) atau admin.
+- **PIN** harus tepat 6 angka, bukan 123456.
+- **Reset PIN per orang.** Ketua kelas: teman sekelas. Koordinator: dosen homebase dan mahasiswa prodinya. Admin: semua. PIN baru tampil sekali, dicatat di sheet *Log PIN* (dibuat otomatis), dan pemilik akun wajib mengganti PIN saat masuk (penanda disimpan di Script Properties dengan awalan `WG_`).
+- **Pilihan yang bisa diketik** terbuka sebagai lembar bawah di HP dan tidak tertutup saat keyboard muncul.
 - **Laporan PDF** langsung diunduh dan tidak disimpan di Google Drive, sehingga aplikasi tidak meminta izin Drive.
 
 ## Unggah Excel
@@ -96,7 +81,7 @@ Fitur Excel memakai pustaka SheetJS dari `cdnjs.cloudflare.com`, jadi perangkat 
 - **Kelompok Bimbingan** (tombol Bentuk Kelompok), format menurun: satu baris = satu mahasiswa dengan kolom Kelompok, NIM, Nama Mahasiswa, Pembimbing, dan Judul TA. Baris pertama kelompok menjadi Pembimbing 1 dan baris kedua menjadi Pembimbing 2. Nama dicocokkan dengan NIM. Jika judul terisi, kelompok langsung Diverifikasi.
 - **Usulan Kelompok** (ketua kelas), format menurun: Kelompok, NIM, Nama Mahasiswa, Judul Sementara, Calon Pembimbing 1, Calon Pembimbing 2. Urutan baris menjadi urutan pilihan (P1 paling banyak 3, P2 paling banyak 2).
 - **Tim Penguji & Jadwal**, format menurun per NIM: kolom Penguji dibaca sesuai susunan tim prodi (Ketua, Sekretaris, Anggota), ditambah Seminar, Tanggal, Jam Mulai, Jam Selesai, dan Tempat di baris pertama.
-- Sel yang kosong ikut baris di atasnya, jadi sel yang digabung (*merge*) tetap terbaca. Format lama satu baris per kelompok tetap diterima.
+- Sel Kelompok/NIM yang digabung (*merge*) di berkas Excel tetap terbaca. Saat ditempel, isi nomor kelompok di setiap baris. Mahasiswa yang kolom Kelompoknya kosong dilewati. Kelompok yang sudah berjalan dan tidak diubah juga dilewati, jadi templat berisi data aman diunggah ulang. Format lama satu baris per kelompok tetap diterima.
 - Semua template juga bisa **ditempel** langsung dari Excel atau Google Sheets. Pratinjau menampilkan nama dosen hasil terjemahan inisial. NIP pada dokumen diambil dari sheet *Dosen* (kolom NIP).
 
 ## Langkah 1 — Siapkan Apps Script (server & database)
@@ -178,7 +163,6 @@ Bila Anda memilih *New deployment* (bukan *Manage deployments*), URL akan beruba
 | "Tidak dapat menghubungi server" | URL salah, atau akses deployment bukan *Anyone*. Cek dengan `.../exec?api=ping` |
 | Muncul halaman login Google / error 401–403 | Akses deployment masih *Only myself* atau *Anyone with Google account* |
 | Perubahan Code.gs tidak berpengaruh | Belum membuat *New version* di Manage deployments |
-| Tombol 🔑 menampilkan "Fungsi tidak dikenal: resetPinSatu" | `index.html` sudah baru tetapi `Code.gs` di Apps Script belum diganti atau belum dibuat *New version* |
 | Jam/tanggal bergeser | Samakan zona waktu Spreadsheet (**File → Settings**) dan Apps Script dengan `Asia/Makassar` |
 
 ## Domain sendiri (opsional)
@@ -186,4 +170,4 @@ Bila Anda memilih *New deployment* (bukan *Manage deployments*), URL akan beruba
 Di **Settings → Pages → Custom domain**, isi misalnya `chemthesis.tekkim.pnup.ac.id`. Lalu minta pengelola DNS kampus menambahkan **CNAME** ke `<username>.github.io`.
 
 ## Panduan pengguna
-Lihat `Panduan ChemThesis.pdf` (41 halaman) untuk panduan lengkap per peran. Halaman sisipan **P1–P4** (setelah Daftar Isi) menjelaskan pembaruan 16 Desember 2026 dan menggantikan jawaban "Lupa PIN" di Bab 12.
+Lihat `Panduan ChemThesis.pdf` (31 halaman) untuk panduan lengkap per peran.
